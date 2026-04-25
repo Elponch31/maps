@@ -24,7 +24,7 @@ import org.json.JSONObject
 
 class MainActivity : ComponentActivity() {
 
-    // 📍 CAMBIA AQUÍ TU CASA
+    
     private val casaLat = 21.0190
     private val casaLng = -101.2574
 
@@ -52,7 +52,7 @@ fun AppMapa(casaLat: Double, casaLng: Double) {
 
     val cameraPositionState = rememberCameraPositionState()
 
-    // Obtener ubicación
+    
     LaunchedEffect(Unit) {
         if (ActivityCompat.checkSelfPermission(
                 context, Manifest.permission.ACCESS_FINE_LOCATION
@@ -71,7 +71,7 @@ fun AppMapa(casaLat: Double, casaLng: Double) {
         }
     }
 
-    // Mover cámara correctamente
+    
     LaunchedEffect(ubicacion) {
         ubicacion?.let {
             cameraPositionState.animate(
@@ -89,7 +89,7 @@ fun AppMapa(casaLat: Double, casaLng: Double) {
             cameraPositionState = cameraPositionState
         ) {
 
-            // 📍 Ubicación actual
+            
             ubicacion?.let {
                 Marker(
                     state = MarkerState(position = it),
@@ -97,7 +97,7 @@ fun AppMapa(casaLat: Double, casaLng: Double) {
                 )
             }
 
-            // 🏠 Casa
+            
             val casa = LatLng(casaLat, casaLng)
 
             Marker(
@@ -105,7 +105,7 @@ fun AppMapa(casaLat: Double, casaLng: Double) {
                 title = "Mi casa"
             )
 
-            // 🛣 Ruta
+            
             if (ruta.isNotEmpty()) {
                 Polyline(
                     points = ruta,
@@ -117,9 +117,8 @@ fun AppMapa(casaLat: Double, casaLng: Double) {
     }
 }
 
-//////////////////////////
-// 🌐 DIRECTIONS API
-//////////////////////////
+
+
 fun obtenerRuta(
     lat1: Double,
     lng1: Double,
@@ -153,9 +152,7 @@ fun obtenerRuta(
     })
 }
 
-//////////////////////////
-// 🔓 DECODIFICAR RUTA
-//////////////////////////
+
 fun decodePolyline(encoded: String): List<LatLng> {
     val poly = ArrayList<LatLng>()
     var index = 0
